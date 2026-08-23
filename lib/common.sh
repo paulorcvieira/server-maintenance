@@ -13,10 +13,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # ------------------------------------------------------------
 
 if [[ -f "${SCRIPT_DIR}/config/maintenance.conf" ]]; then
-    # shellcheck disable=SC1090
+    # shellcheck disable=SC1091
     source "${SCRIPT_DIR}/config/maintenance.conf"
 elif [[ -f "${SCRIPT_DIR}/config.env" ]]; then
-    # shellcheck disable=SC1090
+    # shellcheck disable=SC1091
     source "${SCRIPT_DIR}/config.env"
 fi
 
@@ -27,6 +27,7 @@ fi
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
     VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
+    # shellcheck disable=SC2034
     VERSION="${SERVER_MAINTENANCE_VERSION:-1.0.0}"
 fi
 
