@@ -39,11 +39,13 @@ test_cleanup_old_backups_callable() {
 }
 
 test_backup_execution_and_listing() {
-    export BACKUP_DIR="$(mktemp -d -t sm_test_backup_XXXXXX 2>/dev/null || echo "/tmp/sm_test_backup")"
+    BACKUP_DIR="$(mktemp -d -t sm_test_backup_XXXXXX 2>/dev/null || echo "/tmp/sm_test_backup")"
+    export BACKUP_DIR
     mkdir -p "$BACKUP_DIR"
 
     # Create dummy files to backup
-    local dummy_dir="$(mktemp -d -t sm_dummy_XXXXXX 2>/dev/null || echo "/tmp/sm_dummy")"
+    local dummy_dir
+    dummy_dir="$(mktemp -d -t sm_dummy_XXXXXX 2>/dev/null || echo "/tmp/sm_dummy")"
     echo "test config" > "${dummy_dir}/test.conf"
     export BACKUP_TARGETS="${dummy_dir}/test.conf"
 

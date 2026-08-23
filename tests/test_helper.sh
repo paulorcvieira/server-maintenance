@@ -11,9 +11,11 @@ TEST_PASSED=0
 TEST_FAILED=0
 
 # Use scratch directory for test logs
-export LOG_DIR="$(mktemp -d -t sm_test_logs_XXXXXX 2>/dev/null || echo "/tmp/sm_test_logs")"
+LOG_DIR="$(mktemp -d -t sm_test_logs_XXXXXX 2>/dev/null || echo "/tmp/sm_test_logs")"
+export LOG_DIR
 mkdir -p "$LOG_DIR" 2>/dev/null || true
-export LOCK_FILE="$(mktemp -t sm_test_lock_XXXXXX 2>/dev/null || echo "/tmp/sm_test.lock")"
+LOCK_FILE="$(mktemp -t sm_test_lock_XXXXXX 2>/dev/null || echo "/tmp/sm_test.lock")"
+export LOCK_FILE
 
 cleanup_test_env() {
     rm -rf "$LOG_DIR" "$LOCK_FILE" 2>/dev/null || true
