@@ -25,7 +25,7 @@ fi
 # ------------------------------------------------------------
 
 if [[ -f "${SCRIPT_DIR}/VERSION" ]]; then
-    VERSION="$(< "${SCRIPT_DIR}/VERSION" | tr -d '[:space:]')"
+    VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/VERSION")"
 else
     VERSION="${SERVER_MAINTENANCE_VERSION:-1.0.0}"
 fi
